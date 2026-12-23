@@ -166,8 +166,8 @@ export const WALL = `#version 300 es
 precision highp float;
 out vec4 o;
 uniform vec2 uR,uTilt;
-uniform float uVe,uT,uEdge,uFade,uDay;
-uniform vec4 uV;
+uniform float uVe,uT,uEdge,uFade,uDay,uRif;
+uniform vec4 uV,uTx,uPr;
 uniform sampler2D tW,tP;
 
 float hash(vec2 p) {
@@ -189,6 +189,25 @@ float sky(vec2 p) {
   vec2 d=p*.12+vec2(uT*.0055,uT*.002);
   float n=texture(tP,d).b*.6+texture(tP,d*2.1-uT*.004).b*.4;
   return mix(.74,1.12,smoothstep(.38,.62,n))+.16*exp(-2.6*dot(p-vec2(-.4,.5),p-vec2(-.4,.5)));
+}
+
+vec3 getto(vec2 u,float j) {
+  vec2 w=u-uPr.xy;
+  w.x-=w.y*uPr.w;
+  vec2 q=w/(uPr.z*vec2(1.18,.92));
+  float r=length(q);
+  if(r>1.25)return vec3(0);
+  vec3 c=vec3(0);
+  for(int i=0;i<24;i++) {
+    float f=sqrt((float(i)+.5)/24.),a=float(i)*2.39996+j*6.283;
+    c+=W(q+vec2(cos(a),sin(a))*f*.095,2.9).rgb;
+  }
+  c/=24.;
+  c=mix(vec3(dot(c,vec3(.25,.6,.15))),c,1.35);
+  c=max(c,0.)*smoothstep(1.15,.62,r);
+  vec2 d=max(max(uTx.xy-u,u-uTx.zw),0.);
+  float t=1.-smoothstep(0.,.42,length(d));
+  return c*mix(1.,.15,t);
 }
 
 void main() {
@@ -232,6 +251,14 @@ void main() {
     v+=W(p+s*k,2.6).rgb*exp(-k*.8);
   }
   c+=v/16.*.07*smoothstep(.8,1.2,r);
+  vec3 gt=vec3(0);
+  if(uRif>.001&&r>rd) {
+    gt=getto(u,j)*uRif*smoothstep(1.,1.22,r)*mix(.62,1.12,smoothstep(.36,.64,texture(tP,p*.12+uT*.004).b));
+    float al=.5+.35*(big.b-.5)+.3*(fin.b-.5)+(big.x-.5)*.5;
+    c+=vec3(1.,.95,.87)*max(al,.1)*gt*.55;
+    float mg=max(gt.r,max(gt.g,gt.b));
+    db*=mix(vec3(1),pow(gt/(mg+1e-4),vec3(.8)),(1.-exp(-mg*2.2))*.7);
+  }
   c*=1.-.15*dot(u/vec2(uR.x/uR.y,1.),u/vec2(uR.x/uR.y,1.));
   c=1.-exp(-c*1.25);
   c=pow(c,vec3(1./2.2));
@@ -251,9 +278,13 @@ uniform float uI,uF[10],uG;
 uniform sampler2D tH,tB,tA,tP,tI,tIB,tIA;
 vec2 T(vec2 p);
 
-float LM(vec2 s,float l) {
-  vec3 c=textureLod(tH,T(s),l).rgb;
-  return 1.-smoothstep(.0045,.02,dot(c,vec3(.2126,.7152,.0722)));
+float DD(vec2 s) {
+  return textureLod(tI,T(s),0.).b*.064-.012;
+}
+
+vec2 ID(sampler2D t,vec2 u) {
+  ivec2 z=textureSize(t,0);
+  return texelFetch(t,clamp(ivec2(u*vec2(z)),ivec2(0),z-1),0).rg;
 }
 
 vec2 T(vec2 p) {
@@ -281,28 +312,20 @@ void main() {
   float px=uV.z*2./uR.y,r=length(p);
   if(r>1.24)discard;
   vec2 l=vec2(p.x*uAng.x+p.y*uAng.y,-p.x*uAng.y+p.y*uAng.x);
-  float lod=log2(px*800.);
+  float lod=log2(px*1024.);
   vec4 n=texture(tP,l*2.6),q=texture(tP,l*vec2(7.,4.)+.7);
-  vec2 w=((n.xy-.5)*.004+(q.xy-.5)*.0026)*(1.-.4*min(uG,1.));
-  vec2 s=l+w;
+  vec2 s=l+(textureLod(tP,l*1.1,4.5).xy-.5)*.012;
   vec3 g=textureLod(tH,T(s),max(0.,lod)).rgb;
   float R0=length(s),dentro=1.-smoothstep(uI-px,uI+px,R0);
-  vec3 idw=vec3(.5);
-  float nw=0.,vuoto=0.;
+  vec2 id=ID(tI,T(s)),idw=vec2(.5);
+  float dd=DD(s),dw=.05,vuoto=0.;
   if(dentro>0.) {
     vec3 w2=textureLod(tB,T(s),max(0.,log2(px*512.))).rgb;
-    idw=textureLod(tIB,T(s),0.).rgb;
-    {
-      float e3=max(px,.0011)*4.;
-      for(int k=0;k<4;k++) {
-        float t=float(k)*1.5708;
-        nw+=step(.03,distance(textureLod(tIB,T(s+vec2(cos(t),sin(t))*e3),0.).rgb,idw));
-      }
-      nw*=.25;
-    }
-    float an=atan(s.x,s.y),id=floor(an/.6283185+.5);
-    int i=int(mod(id+10.,10.));
-    float t0=id*.6283185,co=cos(t0),si=sin(t0);
+    idw=ID(tIB,T(s));
+    dw=textureLod(tIB,T(s),0.).b*.064-.012;
+    float an=atan(s.x,s.y),nid=floor(an/.6283185+.5);
+    int i=int(mod(nid+10.,10.));
+    float t0=nid*.6283185,co=cos(t0),si=sin(t0);
     vec2 v=vec2(s.x*co-s.y*si,s.x*si+s.y*co)-vec2(0.,.69);
     v/=.202;
     float d2=length(v),pv=px/.202;
@@ -315,8 +338,9 @@ void main() {
       if(dot(q2,q2)<1.) {
         vec4 t=textureLod(tA,(vec2(i%4,i/4)+T(q2))/vec2(4.,3.),clamp(log2(px/.202*128./max(f,.25)),0.,5.));
         w2=mix(w2,t.rgb/max(t.a,.004)*(.55+.45*f),t.a);
-        idw=mix(idw,textureLod(tIA,(vec2(i%4,i/4)+T(q2))/vec2(4.,3.),0.).rgb,step(.5,t.a));
-        nw*=1.-t.a;
+        vec2 ua=(vec2(i%4,i/4)+T(q2))/vec2(4.,3.);
+        if(t.a>.5)idw=ID(tIA,ua);
+        dw=mix(dw,textureLod(tIA,ua,0.).b*.064-.012,t.a);
         vuoto*=1.-t.a;
       }
     }
@@ -324,44 +348,40 @@ void main() {
     vec3 oro=vec3(.90,.57,.09);
     w2=mix(w2,vec3(.0024,.0033,.0103),1.-smoothstep(.046-px,.046+px,b2));
     w2=mix(w2,oro,smoothstep(.010-px,.010+px,b2)*(1.-smoothstep(.036-px,.036+px,b2)));
+    dw=mix(dw,.05,1.-smoothstep(.046-px,.046+px,b2));
+    if(b2<.046)idw=vec2(.5);
+    if(dentro>.5)id=idw;
+    dd=mix(dd,dw,dentro);
     g=mix(g,w2,dentro);
   }
   vec3 c=inv(g)*(.90+.42*(n.b-.42)+.22*(q.b-.5))*mix(sky(p),1.,uM*.8)*1.12;
   if(uG>0.) {
-    float out_=(1.-dentro)*(1.-uM*.5),lm=LM(l,lod)*out_+(1.-out_)*(1.-smoothstep(.0045,.02,dot(g,vec3(.2126,.7152,.0722)))),e=max(px,.0011)*1.6;
-    float n1=0.,n2=0.;
-    for(int k=0;k<8;k++) {
-      float t=float(k)*.785398;
-      vec2 dd=vec2(cos(t),sin(t));
-      n1+=LM(l+dd*e*3.,lod);
-      n2+=LM(l+dd*e*13.,lod);
-    }
-    n1=n1/8.*out_;
-    n2=n2/8.*out_;
-    float clear=(1.-lm)*(1.-vuoto*dentro);
-    vec2 gr=vec2(LM(l+vec2(e,0),lod)-LM(l-vec2(e,0),lod),LM(l+vec2(0,e),lod)-LM(l-vec2(0,e),lod))*out_;
-    vec3 id=mix(textureLod(tI,T(l),0.).rgb,idw,dentro);
-    vec2 gd=vec2(cos(id.g*6.2832),sin(id.g*6.2832));
-    float gp=.5+.5*sin(dot(l,gd)*4.+id.b*6.2832),dens=.70+.60*id.r;
-    vec3 tint=vec3(1.)+.18*(id.brg-.5);
-    vec2 po_=id.rg*9.;
+    float k=uG,clear=smoothstep(-px*.5,px*.5,dd)*(1.-vuoto*dentro);
+    float idb=fract(id.x*7.31+id.y*3.17);
+    vec2 gd=vec2(cos(id.y*6.2832),sin(id.y*6.2832));
+    float gp=.5+.5*sin(dot(l,gd)*4.+idb*6.2832),vicino=exp(-max(dd,0.)/.007),largo=exp(-max(dd,0.)/.024);
+    vec2 po_=vec2(id.x,id.y)*9.;
     vec2 rp=(textureLod(tP,l*1.6+.17+po_,4.5).rg-.5)*5.+(textureLod(tP,l*3.4+.53+po_,3.5).rg-.5)*2.4;
     vec3 nn=normalize(vec3(rp,1.));
-    float lens=dot(nn.xy,normalize(vec2(-.5,.7)));
-    float mo=textureLod(tP,l*.9+.31+id.gb*7.,3.).b*.7+textureLod(tP,l*2.2+.77+id.br*7.,2.).b*.3;
-    float bu=smoothstep(.982,.996,textureLod(tP,l*5.+.57,0.).a)*clear;
-    float k=uG;
-    c*=mix(vec3(1.),tint*dens*(.58+.84*gp)*(.90+.20*mo)*(1.+.12*lens)*(1.-.40*mix(n1,nw,dentro)-.42*n2)*1.2,k*clear);
-    c+=c*1.5*bu*k;
-    float sp=pow(max(0.,dot(reflect(-normalize(vec3(-.4,.6,1.)),nn),normalize(vec3(uTilt.x*2.,-uTilt.y*2.,1.)))),10.);
-    c+=vec3(1.,.97,.9)*.14*sp*k*clear*(1.-uM*.6);
-    float hi=max(0.,dot(-gr,normalize(vec2(-.62,.78))));
-    vec3 pb=vec3(.003,.0035,.005)+vec3(.16,.14,.11)*pow(hi,2.2);
-    c=mix(c,pb,smoothstep(.35,.9,lm)*min(k,1.)*out_);
+    float lens=dot(nn.xy,normalize(vec2(-.5,.7))),mo=clamp((textureLod(tP,l*.8+.31+po_,4.).b-.5)*3.2,-1.,1.);
+    float mx=max(max(c.r,c.g),max(c.b,1e-4)),sp=pow(max(0.,dot(reflect(-normalize(vec3(-.4,.6,1.)),nn),normalize(vec3(uTilt.x*2.,-uTilt.y*2.,1.)))),10.);
+    float pal=smoothstep(.5,1.4,min(c.r,min(c.g,c.b))),th=.93+.5*(id.x-.5)-.28*mo-.22*lens+.30*largo-.22*sp,lu=mix(.74,1.26,gp)*(.84+.32*id.x)*(1.+.13*mo+.12*lens)*(1.-.34*vicino-.26*largo)*(1.+.42*sp)*1.12;
+    float logo=(1.-step(.0589,abs(id.x-.502)))*(1.-dentro);
+    lu=mix(lu,1.12*(1.-.12*vicino),logo*.75);
+    th=mix(th,1.,logo*.85);
+    pal*=1.-logo;
+    lu=mix(lu,.80+.14*(lu-1.),pal*.9);
+    th=mix(th,1.12,pal);
+    c=mix(c,mx*pow(c/mx,vec3(max(th,.5)))*lu,min(k,1.)*clear);
+    float e=max(px*1.2,.0042);
+    vec2 gr=vec2(DD(s+vec2(e,0))-DD(s-vec2(e,0)),DD(s+vec2(0,e))-DD(s-vec2(0,e)))/(2.*e);
+    float orlo=max(0.,dot(gr,vec2(cos(2.244)*uAng.x+sin(2.244)*uAng.y,-cos(2.244)*uAng.y+sin(2.244)*uAng.x)));
+    vec3 pb=vec3(.003,.0035,.005)+vec3(.055,.049,.040)*smoothstep(.35,1.,orlo)*smoothstep(-.0085,-.004,dd)*(1.-.7*smoothstep(.0014,.0028,px))*(1.-dentro);
+    c=mix(c,pb,(1.-smoothstep(-.0022,-.0004,dd))*(1.-smoothstep(.006,.02,dot(g,vec3(.2126,.7152,.0722))))*min(k,1.)*(1.-vuoto*dentro));
     float sw=dot(p,normalize(vec2(.62,.78)))+uTilt.x*2.6-uTilt.y*1.8;
-    c+=vec3(1.,.96,.88)*.05*exp(-pow((sw-.25)/.22,2.))*(1.-uM)*k;
+    c*=1.+.30*exp(-pow((sw-.25)/.22,2.))*(1.-uM)*k;
   }
-  c+=vec3(1.,.97,.9)*.075*pow(max(0.,dot(normalize(vec3((n.xy-.5)*.5+vec2(uTilt.x,-uTilt.y)*1.5+uM*p*.35,1.)),normalize(vec3(-.34,.5,1.)))),46.);
+  c+=(vec3(1.,.97,.9)*.012+c*.22)*pow(max(0.,dot(normalize(vec3((n.xy-.5)*.5+vec2(uTilt.x,-uTilt.y)*1.5+uM*p*.35,1.)),normalize(vec3(-.34,.5,1.)))),46.);
   c*=1.-.45*smoothstep(.965,.985,r)*(1.-uM);
   c=pow(1.-exp(-c*1.25),vec3(1./2.2));
   c=mix(c,min(c*1.08,vec3(1)),uDay);

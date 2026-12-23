@@ -116,7 +116,7 @@ export async function createScene(el: SceneElements, initialTheme: Theme): Promi
   const samplers = ['tH', 'tB', 'tA', 'tP', 'tI', 'tIB', 'tIA']
   ;[rose, wheel, medallions].forEach((image, unit) => texture(g2, unit, image, { premultiply: true }))
   texture(g2, 3, relief, { srgb: false, repeat: true })
-  ;[rosePanes, wheelPanes, medallionPanes].forEach((image, i) => texture(g2, 4 + i, image, { srgb: false, nearest: true }))
+  ;[rosePanes, wheelPanes, medallionPanes].forEach((image, i) => texture(g2, 4 + i, image, { srgb: false, mipmaps: false }))
   samplers.forEach((name, unit) => g2.uniform1i(glass.at[name], unit))
   g2.uniform1f(glass.at.uG, 1)
   await breathe()
@@ -137,6 +137,7 @@ export async function createScene(el: SceneElements, initialTheme: Theme): Promi
   let width = 0
   let height = 0
   let headline = 400
+  let closing = 400
   let words: [left: number, top: number, right: number, bottom: number][] = []
   let stop = -1
   let position = 0
@@ -144,7 +145,9 @@ export async function createScene(el: SceneElements, initialTheme: Theme): Promi
   let turn: number | null = null
   let hoveredMedallion = 0
   let hot: Element | null = null
+  let edges = ''
   let crossing = 0
+  let passing = 0
   let veiled = 0
   let brightness = 1
   let day = initialTheme === 'day' ? 1 : 0
@@ -225,6 +228,7 @@ export async function createScene(el: SceneElements, initialTheme: Theme): Promi
       if (!box.width) continue
       words.push([box.left, box.top + scrollY, box.right, box.bottom + scrollY])
       if (node.matches('#top h1')) headline = box.top + scrollY
+      if (node.matches('#contatti h2')) closing = box.top + scrollY
     }
   }
 
@@ -243,12 +247,30 @@ export async function createScene(el: SceneElements, initialTheme: Theme): Promi
   function wallPlace(): Vec3 {
     const aspect = width / height
     if (aspect < 0.8) {
-      const space = Math.max(150, headline - 76)
-      const radius = Math.min(0.431 * width, 0.235 * height, space / 2)
-      return [0, 1 - ((62 + space / 2) * 2) / height, height / 2 / radius]
+      const radius = 0.68 * width
+      return [0, 1 - ((headline - radius) * 2) / height, height / 2 / radius]
     }
-    const radius = Math.min(0.885, 0.56 * aspect)
-    return [aspect - 0.075 - radius, -0.03, 1 / radius]
+    const full = Math.min(1.2, 0.715 * aspect)
+    return [full - 0.07 * aspect, -0.02, 1 / (full * 0.98)]
+  }
+
+  function fadeEdges() {
+    const strength = 1 - smoothstep(0, 0.45, morph)
+    let mask = 'none'
+    if (strength > 0) {
+      const black = (alpha: number) => `rgb(0 0 0 / ${(1 - (1 - alpha) * strength).toFixed(3)})`
+      const [x, , scale] = wallPlace()
+      const edge = 50 + (((x - 1 / scale) * height) / width) * 50
+      const words = height + scrollY - (position > LAST / 2 ? closing : headline)
+      const top = `linear-gradient(to bottom, ${black(0.18)} 0, ${black(0.3)} 58px, #000 ${tall() ? 120 : 150}px)`
+      const side = tall()
+        ? `linear-gradient(to top, ${black(0)} ${words + 6}px, #000 ${words + 90}px)`
+        : `linear-gradient(to right, ${black(0)} ${(edge - 4).toFixed(2)}%, #000 ${(edge + 3).toFixed(2)}%)`
+      mask = `${top}, ${side}`
+    }
+    if (mask === edges) return
+    edges = mask
+    el.rose.style.maskImage = mask
   }
 
   function floorPlace(): Vec3 {
@@ -277,7 +299,9 @@ export async function createScene(el: SceneElements, initialTheme: Theme): Promi
 
     const over = morph < 0.97 && crossesWords(width / 2 + (x * height) / 2, height / 2 - (y * height) / 2 + scrollY, (radius * height) / 2 + (morph > 0.004 ? 34 : 6))
     crossing += ((over ? 1 : 0) - crossing) * (still ? 1 : 1 - Math.exp(-dt * 11))
+    passing = crossing * smoothstep(0.02, 0.2, morph)
 
+    fadeEdges()
     el.rose.style.zIndex = morph < 0.97 ? '0' : '1'
     g2.clearColor(0, 0, 0, 0)
     g2.clear(g2.COLOR_BUFFER_BIT)
@@ -285,7 +309,7 @@ export async function createScene(el: SceneElements, initialTheme: Theme): Promi
     g2.uniform1f(glass.at.uT, t)
     g2.uniform1f(glass.at.uM, morph)
     g2.uniform1f(glass.at.uDay, day)
-    g2.uniform1f(glass.at.uFade, fadeIn() * (1 - (tall() ? 0.92 : 0.78) * crossing))
+    g2.uniform1f(glass.at.uFade, fadeIn() * (1 - (tall() ? 0.92 : 0.78) * passing))
     g2.uniform3f(glass.at.uV, x, y, 1 / radius)
     g2.uniform2f(glass.at.uAng, Math.cos(angle), Math.sin(angle))
     g2.uniform2f(glass.at.uTilt, (-0.1 + tilt[0] + Math.sin(t * 0.21) * 0.018) * free, (tilt[1] + Math.cos(t * 0.17) * 0.014) * free)
@@ -351,6 +375,18 @@ export async function createScene(el: SceneElements, initialTheme: Theme): Promi
     brightness = (1 - 0.9 * veiled) ** 2.6
   }
 
+  function wordsOnScreen(): [left: number, bottom: number, right: number, top: number] {
+    let [left, top, right, bottom] = [1e9, 1e9, -1e9, -1e9]
+    for (const word of words) {
+      if (word[3] < scrollY + 90 || word[1] > scrollY + height - 40) continue
+      left = Math.min(left, word[0])
+      top = Math.min(top, word[1] - scrollY)
+      right = Math.max(right, word[2])
+      bottom = Math.max(bottom, word[3] - scrollY)
+    }
+    return [(left * 2 - width) / height, 1 - (bottom * 2) / height, (right * 2 - width) / height, 1 - (top * 2) / height]
+  }
+
   function drawWall(up: number) {
     const t = seconds()
     const shown = fadeIn()
@@ -368,10 +404,15 @@ export async function createScene(el: SceneElements, initialTheme: Theme): Promi
     gl.uniform2f(wall.at.uR, el.room.width, el.room.height)
     gl.uniform1f(wall.at.uT, t)
     gl.uniform1f(wall.at.uFade, shown)
-    gl.uniform1f(wall.at.uVe, tall() ? 0.97 * Math.max(veiled, crossing) : 0)
+    gl.uniform1f(wall.at.uVe, tall() ? 0.97 * Math.max(veiled, passing) : 0)
     gl.uniform1f(wall.at.uEdge, lerp(1.6, -1.6, up))
     gl.uniform2f(wall.at.uTilt, -0.1 + tilt[0] + Math.sin(t * 0.21) * 0.018, tilt[1] + Math.cos(t * 0.17) * 0.014)
-    gl.uniform4f(wall.at.uV, place[0], place[1] + (1 - up) * 1.9, place[2], 0)
+    const below = (1 - up) * 1.9
+    gl.uniform4f(wall.at.uV, place[0], place[1] + below, place[2], 0)
+    gl.uniform1f(wall.at.uRif, tall() ? 0.5 : 1)
+    gl.uniform4f(wall.at.uTx, ...wordsOnScreen())
+    if (tall()) gl.uniform4f(wall.at.uPr, -0.05, -0.55 + below, 0.62, 0.25)
+    else gl.uniform4f(wall.at.uPr, place[0] - 1.62, -0.34 + below, 0.98, 0.38)
     gl.drawArrays(gl.TRIANGLES, 0, 3)
   }
 

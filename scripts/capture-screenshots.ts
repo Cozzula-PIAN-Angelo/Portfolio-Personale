@@ -35,6 +35,7 @@ if (!only || only === 'og') {
   const page = await ctx.newPage()
   await page.goto('http://localhost:4173/', { waitUntil: 'networkidle' })
   await page.waitForFunction(() => document.documentElement.dataset.scene === 'on')
+  await page.addStyleTag({ content: 'html { scrollbar-width: none }' })
   await page.waitForTimeout(800)
   await page.screenshot({ path: 'public/og.jpg', type: 'jpeg', quality: 86 })
   console.log('captured og.jpg')

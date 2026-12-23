@@ -99,6 +99,7 @@
 
   .scene-rose {
     z-index: 0;
+    mask-composite: intersect;
   }
 
   [data-scene='on'] .scene-room,
@@ -365,6 +366,12 @@
   @media (min-width: 761px) and (min-aspect-ratio: 4/5) {
     .stage-open {
       padding-block: 6rem;
+    }
+
+    .stage-open p,
+    .stage-open .actions,
+    .stage-open .contact-links {
+      max-width: min(31em, 38vw);
     }
   }
 

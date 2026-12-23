@@ -30,11 +30,11 @@ interface TextureOptions {
   srgb?: boolean
   repeat?: boolean
   premultiply?: boolean
-  nearest?: boolean
+  mipmaps?: boolean
 }
 
 export function texture(gl: WebGL2RenderingContext, unit: number, source: TexImageSource | { data: Uint8Array; size: number }, options: TextureOptions = {}): WebGLTexture {
-  const { srgb = true, repeat = false, premultiply = false, nearest = false } = options
+  const { srgb = true, repeat = false, premultiply = false, mipmaps = true } = options
   const t = gl.createTexture()
   gl.activeTexture(gl.TEXTURE0 + unit)
   gl.bindTexture(gl.TEXTURE_2D, t)
@@ -45,9 +45,8 @@ export function texture(gl: WebGL2RenderingContext, unit: number, source: TexIma
   const wrap = repeat ? gl.REPEAT : gl.CLAMP_TO_EDGE
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap)
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap)
-  if (nearest) {
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST)
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST)
+  if (!mipmaps) {
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
     return t
   }
   gl.generateMipmap(gl.TEXTURE_2D)
