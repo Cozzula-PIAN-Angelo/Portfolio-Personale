@@ -2,18 +2,14 @@ import { describe, expect, it } from 'vitest'
 import { applyTheme, resolveInitialTheme } from './theme'
 
 describe('resolveInitialTheme', () => {
-  it('follows the device when nothing is stored', () => {
-    expect(resolveInitialTheme(null, true)).toBe('night')
-    expect(resolveInitialTheme(null, false)).toBe('day')
+  it('starts at night when nothing valid is stored', () => {
+    expect(resolveInitialTheme(null)).toBe('night')
+    expect(resolveInitialTheme('garbage')).toBe('night')
   })
 
-  it('prefers the stored choice', () => {
-    expect(resolveInitialTheme('day', true)).toBe('day')
-    expect(resolveInitialTheme('night', false)).toBe('night')
-  })
-
-  it('ignores garbage in storage', () => {
-    expect(resolveInitialTheme('garbage', true)).toBe('night')
+  it('remembers the stored choice', () => {
+    expect(resolveInitialTheme('day')).toBe('day')
+    expect(resolveInitialTheme('night')).toBe('night')
   })
 })
 
@@ -24,9 +20,9 @@ describe('applyTheme', () => {
     document.head.append(meta)
     applyTheme('night')
     expect(document.documentElement.dataset.theme).toBe('night')
-    expect(meta.content).toBe('#10152B')
+    expect(meta.content).toBe('#111112')
     applyTheme('day')
-    expect(meta.content).toBe('#F3E4CF')
+    expect(meta.content).toBe('#DED9CF')
     meta.remove()
   })
 })

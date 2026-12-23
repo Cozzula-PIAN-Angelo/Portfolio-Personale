@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { materials } from '../content/materials'
 import { resolveCvHref } from '../config/site'
 import { useLocale } from '../i18n/routes'
-import { pillPrimary } from './ui'
+import { buttonPrimary } from './ui'
 
 export function CvButton() {
   const { t } = useTranslation()
@@ -15,7 +15,7 @@ export function CvButton() {
         type="button"
         aria-disabled="true"
         data-action="secondary"
-        className="inline-flex cursor-not-allowed items-center gap-2 rounded-full border-[1.5px] border-dashed border-ink-muted px-[1.3125rem] py-3 text-[0.9375rem] font-semibold text-ink-muted"
+        className="inline-flex cursor-not-allowed items-center gap-2 border border-dashed border-ink-muted px-[1.35rem] py-[0.75rem] font-semibold text-ink-muted"
       >
         {t('cv.soon')}
       </button>
@@ -23,7 +23,7 @@ export function CvButton() {
   }
 
   return (
-    <a href={href} download data-action="primary" className={pillPrimary}>
+    <a href={href} download data-action="primary" className={buttonPrimary}>
       <Download aria-hidden="true" className="size-4" strokeWidth={2.2} />
       {t('cv.download')}
     </a>

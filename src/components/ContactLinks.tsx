@@ -4,11 +4,11 @@ import { ExternalLink } from './ui'
 
 export function ContactLinks({ className = '' }: { className?: string }) {
   const { t } = useTranslation()
-  const link = 'text-ink underline decoration-rule hover:decoration-accent'
-  const soon = 'text-ink-muted underline decoration-dashed decoration-ink-muted/60'
+  const link = 'text-ink underline hover:decoration-2'
+  const soon = 'text-ink-muted'
 
   return (
-    <ul className={`flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium ${className}`}>
+    <ul className={`flex flex-wrap items-center contact-links gap-x-5 gap-y-2 ${className}`}>
       <li>
         <ExternalLink href={materials.github} className={link} srExtra={t('links.external')}>
           {t('links.github')}

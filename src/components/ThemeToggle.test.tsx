@@ -5,12 +5,12 @@ import '../i18n'
 import { safeStorage } from '../lib/storage'
 import { applyTheme } from '../theme/theme'
 import { ThemeProvider } from '../theme/ThemeProvider'
-import { LanternToggle } from './LanternToggle'
+import { ThemeToggle } from './ThemeToggle'
 
 function renderToggle() {
   return render(
     <ThemeProvider>
-      <LanternToggle />
+      <ThemeToggle />
     </ThemeProvider>,
   )
 }
@@ -18,8 +18,8 @@ function renderToggle() {
 beforeEach(() => applyTheme('day'))
 afterEach(() => vi.restoreAllMocks())
 
-describe('LanternToggle', () => {
-  it('lights the night and back, remembering the choice', async () => {
+describe('ThemeToggle', () => {
+  it('switches to night and back, remembering the choice', async () => {
     renderToggle()
     const button = screen.getByRole('button')
     expect(button).toHaveAttribute('aria-pressed', 'false')

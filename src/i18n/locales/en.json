@@ -6,8 +6,8 @@
   },
   "theme": {
     "night": "Night theme",
-    "toNight": "Light up the evening",
-    "toDay": "Bring back the day"
+    "toNight": "Switch to night",
+    "toDay": "Switch to day"
   },
   "nav": {
     "skip": "Skip to content",
@@ -20,7 +20,6 @@
   },
   "hero": {
     "title": "Interfaces that make sense at first glance.",
-    "photoPlaceholder": "photo",
     "sub": "I’m Angelo, a junior front-end developer. React and TypeScript by trade, Spring Boot when needed. Looking for my first role, ideally remote (I’m based in Alessandria, Italy).",
     "quip": "Raised on manga, anime and fantasy worlds: I like to see what I build, right away.",
     "seeProjects": "See the projects"
@@ -42,7 +41,6 @@
   },
   "projects": {
     "title": "Projects",
-    "intro": "Four featured, three more below.",
     "more": "More projects",
     "group": "Group project",
     "stack": "Stack"
@@ -54,8 +52,7 @@
     "tools": "Tools"
   },
   "journey": {
-    "title": "Journey",
-    "todo": "To be completed"
+    "title": "Journey"
   },
   "contact": {
     "title": "Let’s talk.",
@@ -67,7 +64,7 @@
   },
   "notFound": {
     "title": "404",
-    "body": "This page got lost in the dark. It happens to lanterns too, now and then.",
+    "body": "This window has no glass: the page you are looking for isn’t here.",
     "home": "Back to the home page"
   },
   "panel": {

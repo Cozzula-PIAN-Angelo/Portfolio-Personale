@@ -5,10 +5,10 @@ import { renderApp } from '../test/renderApp'
 afterEach(() => vi.restoreAllMocks())
 
 describe('NotFound', () => {
-  it('shows the lost-in-the-dark page with a way home', () => {
+  it('shows the window without glass with a way home', () => {
     renderApp('/qualcosa')
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('404')
-    expect(screen.getByText(/si è persa nel buio/)).toBeInTheDocument()
+    expect(screen.getByText(/finestra è senza vetri/)).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Torna alla home/ })).toHaveAttribute('href', '/')
   })
 
@@ -20,7 +20,7 @@ describe('NotFound', () => {
 
   it('speaks English under /en', () => {
     renderApp('/en/qualcosa')
-    expect(screen.getByText(/got lost in the dark/)).toBeInTheDocument()
+    expect(screen.getByText(/window has no glass/)).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Back to the home page/ })).toHaveAttribute('href', '/en')
   })
 })

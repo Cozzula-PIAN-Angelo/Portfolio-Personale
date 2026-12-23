@@ -8,7 +8,7 @@ import { withBase } from '../config/site'
 import { getProject } from '../content/projects'
 import { homePath, useLocale } from '../i18n/routes'
 import { useIsWide, useReducedMotion } from '../lib/media'
-import { pillOutline, pillPrimary } from './ui'
+import { buttonOutline, buttonPrimary } from './ui'
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
@@ -88,7 +88,7 @@ export function ProjectPanel() {
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="panel absolute inset-x-0 bottom-0 flex max-h-[88dvh] flex-col overflow-y-auto overscroll-contain rounded-t-2xl bg-bg text-ink md:inset-y-0 md:left-auto md:right-0 md:max-h-none md:w-[min(560px,92vw)] md:rounded-none md:rounded-l-2xl"
+        className="panel absolute inset-x-0 bottom-0 flex max-h-[88dvh] flex-col overflow-y-auto overscroll-contain bg-bg text-ink md:inset-y-0 md:left-auto md:right-0 md:max-h-none md:w-[min(560px,92vw)]"
       >
         <div className="flex items-start justify-between gap-6 px-6 pb-2 pt-6 md:px-10 md:pt-10">
           <h2 id={titleId} className="font-display text-[2.5rem] leading-[1.05] tracking-[-0.015em]">
@@ -99,7 +99,7 @@ export function ProjectPanel() {
             type="button"
             onClick={close}
             aria-label={t('panel.close')}
-            className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border-[1.5px] border-rule text-ink transition-colors hover:bg-ink hover:text-bg"
+            className="grid size-11 shrink-0 cursor-pointer place-items-center border border-rule text-ink transition-colors hover:bg-ink hover:text-bg"
           >
             <X aria-hidden="true" className="size-5" />
           </button>
@@ -107,7 +107,7 @@ export function ProjectPanel() {
 
         <div className="px-6 pb-10 md:px-10">
           {project.group && (
-            <p className="mb-4 inline-block rounded-full border border-rule px-2.5 py-0.5 text-[0.8125rem] font-medium text-ink-muted">
+            <p className="mb-4 inline-block border border-rule px-2.5 py-0.5 text-[0.8125rem] font-medium text-ink-muted">
               {t('projects.group')}
             </p>
           )}
@@ -115,13 +115,13 @@ export function ProjectPanel() {
 
           {project.points && (
             <section className="mt-8" aria-labelledby={`${titleId}-points`}>
-              <h3 id={`${titleId}-points`} className="font-display text-xl text-warm">
+              <h3 id={`${titleId}-points`} className="font-display text-xl text-ink">
                 {t('panel.highlights')}
               </h3>
               <ul data-points className="mt-3 space-y-3">
                 {project.points[locale].map((point) => (
                   <li key={point} className="relative pl-5 leading-relaxed">
-                    <span aria-hidden="true" className="absolute left-0 top-[0.6em] size-2 rounded-full bg-accent" />
+                    <span aria-hidden="true" className="absolute left-0 top-[0.6em] size-1.5 bg-ink" />
                     {point}
                   </li>
                 ))}
@@ -130,12 +130,12 @@ export function ProjectPanel() {
           )}
 
           <section className="mt-8" aria-labelledby={`${titleId}-stack`}>
-            <h3 id={`${titleId}-stack`} className="font-display text-xl text-warm">
+            <h3 id={`${titleId}-stack`} className="font-display text-xl text-ink">
               {t('panel.stack')}
             </h3>
             <p className="mt-3 flex flex-wrap gap-2">
               {project.stack.map((item) => (
-                <span key={item} className="rounded-full border border-rule px-2.5 py-0.5 text-[0.8125rem] font-medium">
+                <span key={item} className="border border-rule px-2.5 py-0.5 text-[0.8125rem] font-medium">
                   {item}
                 </span>
               ))}
@@ -152,7 +152,7 @@ export function ProjectPanel() {
                   width={shot.width}
                   height={shot.height}
                   loading="lazy"
-                  className="w-full rounded-xl border border-rule"
+                  className="w-full border border-rule"
                 />
               ))}
             </div>
@@ -160,7 +160,7 @@ export function ProjectPanel() {
 
           <div className="mt-10 flex flex-wrap items-center gap-3">
             {project.demoUrl && !project.demoSleeps && (
-              <a href={project.demoUrl} target="_blank" rel="noreferrer" data-action="primary" className={pillPrimary}>
+              <a href={project.demoUrl} target="_blank" rel="noreferrer" data-action="primary" className={buttonPrimary}>
                 {t('panel.demo')}
                 <ArrowUpRight aria-hidden="true" className="size-4" />
                 <span className="sr-only"> {t('links.external')}</span>
@@ -171,19 +171,19 @@ export function ProjectPanel() {
               target="_blank"
               rel="noreferrer"
               data-action={demoIsMain ? 'secondary' : 'primary'}
-              className={demoIsMain ? pillOutline : pillPrimary}
+              className={demoIsMain ? buttonOutline : buttonPrimary}
             >
               {t('panel.code')}
               <span className="sr-only"> {t('links.external')}</span>
             </a>
             {project.demoUrl && project.demoSleeps && (
-              <a href={project.demoUrl} target="_blank" rel="noreferrer" data-action="secondary" className={pillOutline}>
+              <a href={project.demoUrl} target="_blank" rel="noreferrer" data-action="secondary" className={buttonOutline}>
                 {t('panel.demo')}
                 <ArrowUpRight aria-hidden="true" className="size-4" />
                 <span className="sr-only"> {t('links.external')}</span>
               </a>
             )}
-            <a href={project.readmeUrl} target="_blank" rel="noreferrer" className="ml-1 text-sm font-semibold text-link underline decoration-rule hover:decoration-current">
+            <a href={project.readmeUrl} target="_blank" rel="noreferrer" className="ml-1 text-sm font-semibold text-ink underline hover:decoration-2">
               {t('panel.readme')}
               <span className="sr-only"> {t('links.external')}</span>
             </a>

@@ -10,7 +10,7 @@ export function LanguageSwitch() {
   const current = localeFromPath(pathname)
 
   return (
-    <nav aria-label={t('language.label')} className="flex items-center gap-1.5 text-sm font-medium">
+    <nav aria-label={t('language.label')} className="flex items-center gap-1.5 font-semibold">
       {LOCALES.map((locale, i) => (
         <span key={locale} className="flex items-center gap-1.5">
           {i > 0 && <span aria-hidden="true" className="text-ink-muted">/</span>}
@@ -23,7 +23,7 @@ export function LanguageSwitch() {
             onClick={() => safeStorage.set('locale', locale)}
             className={
               locale === current
-                ? 'underline decoration-accent decoration-2'
+                ? 'underline'
                 : 'text-ink-muted no-underline hover:text-ink'
             }
           >

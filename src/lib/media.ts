@@ -13,10 +13,6 @@ function useMediaQuery(query: string): boolean {
   )
 }
 
-export function useCanHover(): boolean {
-  return useMediaQuery('(hover: hover) and (pointer: fine)')
-}
-
 export function useReducedMotion(): boolean {
   return useMediaQuery('(prefers-reduced-motion: reduce)')
 }

@@ -106,12 +106,12 @@ describe('ProjectPanel — unknown slugs', () => {
   it('shows the Italian 404 for /progetti/pippo', () => {
     renderApp('/progetti/pippo')
     expect(screen.queryByRole('dialog')).toBeNull()
-    expect(screen.getByText(/si è persa nel buio/)).toBeInTheDocument()
+    expect(screen.getByText(/finestra è senza vetri/)).toBeInTheDocument()
   })
 
   it('shows the English 404 for /en/projects/pippo', () => {
     renderApp('/en/projects/pippo')
     expect(screen.queryByRole('dialog')).toBeNull()
-    expect(screen.getByText(/got lost in the dark/)).toBeInTheDocument()
+    expect(screen.getByText(/window has no glass/)).toBeInTheDocument()
   })
 })

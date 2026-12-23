@@ -47,7 +47,7 @@ export function buildHead(locale: Locale, pathname: string, indexable: boolean):
         ]
       : [],
     robots: indexable && known ? 'index, follow' : 'noindex, nofollow',
-    ogImage: `${SITE_ORIGIN}/og.png`,
+    ogImage: `${SITE_ORIGIN}/og.jpg`,
     ogLocale: locale === 'en' ? 'en_US' : 'it_IT',
   }
 }

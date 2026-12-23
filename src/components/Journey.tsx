@@ -1,41 +1,48 @@
+import { Fragment, type CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
+import { withBase } from '../config/site'
 import { journey } from '../content/journey'
+import { materials } from '../content/materials'
+import { skills } from '../content/skills'
 import { useLocale } from '../i18n/routes'
-import { container, sectionTitle } from './ui'
+
+const entries = journey.filter((entry) => !entry.placeholder)
 
 export function Journey() {
   const { t } = useTranslation()
   const locale = useLocale()
+  const photo = materials.photo && withBase(materials.photo)
 
   return (
-    <section id="percorso" aria-labelledby="percorso-title" className={`${container} scroll-mt-4`}>
-      <div className="border-t border-rule py-16 md:py-24">
-        <h2 id="percorso-title" className={sectionTitle}>
-          {t('journey.title')}
-        </h2>
-        <ol className="mt-12 space-y-12">
-          {journey.map((entry) => (
-            <li
-              key={entry.id}
-              className={`grid gap-x-10 gap-y-2 md:grid-cols-[12rem_minmax(0,1fr)] ${
-                entry.placeholder ? 'rounded-xl border-[1.5px] border-dashed border-rule p-5 md:p-6' : ''
-              }`}
-            >
-              <p className="pt-1.5 text-[0.9375rem] font-semibold text-warm">{entry.period[locale]}</p>
-              <div>
-                <h3 className="font-display text-2xl leading-snug">
-                  {entry.title[locale]}
-                  {entry.placeholder && (
-                    <span className="ml-3 inline-block rounded-full bg-accent px-2.5 py-0.5 align-middle font-sans text-[0.8125rem] font-semibold text-on-accent">
-                      {t('journey.todo')}
-                    </span>
-                  )}
-                </h3>
-                <p className="mt-3 max-w-[65ch] leading-relaxed text-ink-muted">{entry.body[locale]}</p>
-              </div>
-            </li>
+    <section id="percorso" aria-labelledby="competenze-title" className="stage stage-journey">
+      {photo && (
+        <div className="portrait" data-backdrop style={{ '--portrait': `url("${photo}")` } as CSSProperties}>
+          <img src={photo} alt="Angelo Cozzula" width={720} height={889} loading="lazy" />
+        </div>
+      )}
+      <div>
+        <h2 id="competenze-title">{t('skills.title')}</h2>
+        <dl>
+          {skills.map((group) => (
+            <Fragment key={group.id}>
+              <dt>{t(`skills.${group.id}`)}</dt>
+              <dd>{group.items.join(', ')}</dd>
+            </Fragment>
           ))}
-        </ol>
+        </dl>
+      </div>
+      <div>
+        <h2>{t('journey.title')}</h2>
+        <dl>
+          {entries.map((entry) => (
+            <Fragment key={entry.id}>
+              <dt>{entry.period[locale]}</dt>
+              <dd>
+                <strong className="font-semibold text-ink">{entry.title[locale]}.</strong> {entry.body[locale]}
+              </dd>
+            </Fragment>
+          ))}
+        </dl>
       </div>
     </section>
   )

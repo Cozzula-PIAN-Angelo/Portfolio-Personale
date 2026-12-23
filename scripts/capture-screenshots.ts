@@ -34,9 +34,10 @@ if (!only || only === 'og') {
   await ctx.addInitScript(() => localStorage.setItem('theme', 'night'))
   const page = await ctx.newPage()
   await page.goto('http://localhost:4173/', { waitUntil: 'networkidle' })
+  await page.waitForFunction(() => document.documentElement.dataset.scene === 'on')
   await page.waitForTimeout(800)
-  await page.screenshot({ path: 'public/og.png' })
-  console.log('captured og.png')
+  await page.screenshot({ path: 'public/og.jpg', type: 'jpeg', quality: 86 })
+  console.log('captured og.jpg')
 }
 
 await browser.close()

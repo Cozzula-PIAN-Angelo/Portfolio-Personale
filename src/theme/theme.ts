@@ -1,10 +1,9 @@
 export type Theme = 'day' | 'night'
 
-export const THEME_BG: Record<Theme, string> = { day: '#F3E4CF', night: '#10152B' }
+export const THEME_BG: Record<Theme, string> = { day: '#DED9CF', night: '#111112' }
 
-export function resolveInitialTheme(stored: string | null, prefersDark: boolean): Theme {
-  if (stored === 'day' || stored === 'night') return stored
-  return prefersDark ? 'night' : 'day'
+export function resolveInitialTheme(stored: string | null): Theme {
+  return stored === 'day' ? 'day' : 'night'
 }
 
 export function applyTheme(theme: Theme): void {
@@ -13,5 +12,5 @@ export function applyTheme(theme: Theme): void {
 }
 
 export function currentTheme(): Theme {
-  return document.documentElement.dataset.theme === 'night' ? 'night' : 'day'
+  return document.documentElement.dataset.theme === 'day' ? 'day' : 'night'
 }

@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { materials } from '../content/materials'
 import type { Materials } from '../content/types'
+import { STOPS } from '../scene/stops'
 import { renderApp } from '../test/renderApp'
 
 const original: Materials = structuredClone(materials)
@@ -21,7 +22,6 @@ describe('Home — hero', () => {
     renderApp('/')
     const h1 = screen.getByRole('heading', { level: 1 })
     expect(h1).toHaveTextContent('Interfacce che si capiscono al primo sguardo.')
-    expect(h1).not.toHaveTextContent('foto')
     expect(h1.querySelector('img')).toBeNull()
   })
 
@@ -44,19 +44,21 @@ describe('Home — hero', () => {
     expect(hero).toHaveTextContent('Alessandria')
   })
 
-  it('shows the cut-out portrait beside the headline, one picture for both themes', () => {
+  it('shows the portrait beside skills and journey, and nothing in its place without a photo', () => {
     setMaterials({ photo: '/img/me/angelo.webp' })
-    renderApp('/')
-    const photo = screen.getByRole('img', { name: 'Angelo Cozzula' })
+    const { unmount } = renderApp('/')
+    const photo = within(screen.getByRole('region', { name: 'Competenze' })).getByRole('img', { name: 'Angelo Cozzula' })
     expect(photo).toHaveAttribute('src', '/img/me/angelo.webp')
-    expect(photo.closest('h1')).toBeNull()
-  })
+    unmount()
 
-  it('shows a marked placeholder frame while there is no photo', () => {
     setMaterials({ photo: null })
     renderApp('/')
     expect(screen.queryByRole('img', { name: 'Angelo Cozzula' })).toBeNull()
-    expect(screen.getByText('foto')).toBeInTheDocument()
+  })
+
+  it('never shows text still to be written', () => {
+    const { container } = renderApp('/')
+    expect(container).not.toHaveTextContent('Testo da fornire')
   })
 
   it('shows a disabled "CV in arrivo" button while there is no CV', () => {
@@ -130,6 +132,14 @@ describe('Home — project index', () => {
     }
     const index = screen.getByRole('region', { name: 'Progetti' })
     expect(within(index).getAllByRole('listitem')).toHaveLength(7)
+  })
+
+  it('gives every stop of the scene a section on the page, in order', () => {
+    const { container } = renderApp('/')
+    expect([...container.querySelectorAll('main > section')].map((s) => s.id)).toEqual([...STOPS])
+    for (const link of container.querySelectorAll('[data-light]')) {
+      expect(container.querySelector(link.getAttribute('href')!), link.textContent!).not.toBeNull()
+    }
   })
 
   it('labels the group projects', () => {

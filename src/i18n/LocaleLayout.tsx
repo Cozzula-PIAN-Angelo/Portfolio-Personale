@@ -3,6 +3,7 @@ import { Outlet, useLocation, useNavigate } from 'react-router'
 import { Seo } from '../components/Seo'
 import type { Locale } from '../content/types'
 import { safeStorage } from '../lib/storage'
+import { Scene } from '../scene/Scene'
 import i18n from './index'
 import { homePath, localeFromPath, resolveInitialLocale } from './routes'
 
@@ -34,6 +35,7 @@ export function LocaleLayout() {
     <>
       <Seo />
       <Outlet />
+      <Scene />
     </>
   )
 }

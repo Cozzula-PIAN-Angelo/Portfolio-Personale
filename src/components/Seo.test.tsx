@@ -15,7 +15,7 @@ describe('buildHead', () => {
       { hreflang: 'x-default', href: `${SITE_ORIGIN}/` },
     ])
     expect(head.title).toContain('NoseY')
-    expect(head.ogImage).toBe(`${SITE_ORIGIN}/og.png`)
+    expect(head.ogImage).toBe(`${SITE_ORIGIN}/og.jpg`)
   })
 
   it('keeps the site out of search engines until it is ready', () => {
@@ -40,7 +40,7 @@ describe('<Seo />', () => {
     expect(document.title).toBe(buildHead('en', '/en', false).title)
     expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute('href', `${SITE_ORIGIN}/en`)
     expect(document.querySelector('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow')
-    expect(document.querySelector('meta[property="og:image"]')).toHaveAttribute('content', `${SITE_ORIGIN}/og.png`)
+    expect(document.querySelector('meta[property="og:image"]')).toHaveAttribute('content', `${SITE_ORIGIN}/og.jpg`)
     expect(document.querySelectorAll('link[rel="alternate"][hreflang]')).toHaveLength(3)
   })
 })

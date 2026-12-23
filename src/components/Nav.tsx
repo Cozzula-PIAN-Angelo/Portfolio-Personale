@@ -4,14 +4,15 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { homePath, useLocale } from '../i18n/routes'
 import { LanguageSwitch } from './LanguageSwitch'
-import { LanternToggle } from './LanternToggle'
-import { container } from './ui'
+import { ThemeToggle } from './ThemeToggle'
 
 const SECTIONS = [
   { id: 'progetti', key: 'nav.projects' },
   { id: 'percorso', key: 'nav.journey' },
   { id: 'contatti', key: 'nav.contact' },
 ] as const
+
+const sectionLink = 'text-ink no-underline hover:underline aria-[current=true]:underline'
 
 export function Nav({ sections = true }: { sections?: boolean }) {
   const { t } = useTranslation()
@@ -25,26 +26,29 @@ export function Nav({ sections = true }: { sections?: boolean }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
-  const sectionLink = 'text-ink no-underline hover:underline hover:decoration-accent'
+  const name = 'mr-auto text-ink no-underline hover:underline'
 
   return (
-    <header className="relative z-20">
-      <a
-        href="#contenuto"
-        className="absolute left-4 top-3 -translate-y-20 rounded-full bg-ink px-4 py-2 text-sm font-semibold text-bg no-underline focus:translate-y-0"
-      >
+    <header className="site-header text-base font-semibold">
+      <a href="#contenuto" className="absolute left-4 top-3 -translate-y-20 bg-ink px-4 py-2 text-bg no-underline focus:translate-y-0">
         {t('nav.skip')}
       </a>
-      <div className={`${container} flex items-center gap-5 py-5 md:gap-7`}>
-        <Link to={homePath(locale)} aria-label={t('nav.home')} className="mr-auto font-display text-lg text-ink no-underline">
-          Angelo Cozzula
-        </Link>
+      <div className="flex items-center gap-4 px-[var(--page-x)] py-[0.6rem] md:gap-7 md:py-[1.1rem]">
+        {sections ? (
+          <a href="#top" aria-label={t('nav.home')} className={name}>
+            Angelo Cozzula
+          </a>
+        ) : (
+          <Link to={homePath(locale)} aria-label={t('nav.home')} className={name}>
+            Angelo Cozzula
+          </Link>
+        )}
         {sections && (
           <nav aria-label={t('nav.sections')} className="hidden md:block">
-            <ul className="flex items-center gap-7 text-sm font-medium">
+            <ul className="flex items-center gap-7">
               {SECTIONS.map((s) => (
                 <li key={s.id}>
-                  <a href={`#${s.id}`} className={sectionLink}>
+                  <a href={`#${s.id}`} data-nav={s.id} className={sectionLink}>
                     {t(s.key)}
                   </a>
                 </li>
@@ -53,7 +57,7 @@ export function Nav({ sections = true }: { sections?: boolean }) {
           </nav>
         )}
         <LanguageSwitch />
-        <LanternToggle />
+        <ThemeToggle />
         {sections && (
           <button
             type="button"
@@ -61,7 +65,7 @@ export function Nav({ sections = true }: { sections?: boolean }) {
             aria-controls="menu-sezioni"
             aria-label={t('nav.menu')}
             onClick={() => setOpen((v) => !v)}
-            className="grid size-11 cursor-pointer place-items-center rounded-full border-[1.5px] border-rule text-ink md:hidden"
+            className="-mr-2.5 grid size-11 cursor-pointer place-items-center md:hidden"
           >
             {open ? <X aria-hidden="true" className="size-5" /> : <Menu aria-hidden="true" className="size-5" />}
           </button>
@@ -71,11 +75,11 @@ export function Nav({ sections = true }: { sections?: boolean }) {
         <ul
           id="menu-sezioni"
           aria-label={t('nav.menu')}
-          className={`${container} flex flex-col gap-1 border-b border-rule pb-5 font-display text-2xl md:hidden`}
+          className="absolute inset-x-0 top-full bg-bg px-[var(--page-x)] pb-6 pt-1 font-display text-[1.75rem] font-normal leading-none md:hidden"
         >
           {SECTIONS.map((s) => (
             <li key={s.id}>
-              <a href={`#${s.id}`} onClick={() => setOpen(false)} className={`${sectionLink} block py-2`}>
+              <a href={`#${s.id}`} data-nav={s.id} onClick={() => setOpen(false)} className={`${sectionLink} block py-3.5`}>
                 {t(s.key)}
               </a>
             </li>

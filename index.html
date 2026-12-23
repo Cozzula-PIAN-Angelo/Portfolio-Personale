@@ -1,19 +1,18 @@
 <!doctype html>
-<html lang="it" data-theme="day">
+<html lang="it" data-theme="night">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#F3E4CF" />
+    <meta name="theme-color" content="#111112" />
     <script>
       ;(function () {
         var stored = null
         try {
           stored = localStorage.getItem('theme')
         } catch (e) {}
-        var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-        var theme = stored === 'day' || stored === 'night' ? stored : dark ? 'night' : 'day'
+        var theme = stored === 'day' ? 'day' : 'night'
         document.documentElement.dataset.theme = theme
-        document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'night' ? '#10152B' : '#F3E4CF')
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'night' ? '#111112' : '#DED9CF')
         if (location.pathname === '%BASE_URL%en' || location.pathname.indexOf('%BASE_URL%en/') === 0) document.documentElement.lang = 'en'
       })()
     </script>
@@ -22,7 +21,7 @@
     <meta name="description" content="Portfolio di Angelo Cozzula, front-end developer (React, TypeScript) con basi full-stack in Java, Spring Boot e PostgreSQL." />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Angelo Cozzula — Front-end developer · React e TypeScript" />
-    <meta property="og:image" content="%VITE_SITE_ORIGIN%/og.png" />
+    <meta property="og:image" content="%VITE_SITE_ORIGIN%/og.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <title>Angelo Cozzula — Front-end developer · React e TypeScript</title>
   </head>

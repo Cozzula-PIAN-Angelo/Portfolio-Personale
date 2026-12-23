@@ -6,8 +6,8 @@
   },
   "theme": {
     "night": "Tema notte",
-    "toNight": "Accendi la sera",
-    "toDay": "Torna il giorno"
+    "toNight": "Passa alla notte",
+    "toDay": "Passa al giorno"
   },
   "nav": {
     "skip": "Vai al contenuto",
@@ -20,7 +20,6 @@
   },
   "hero": {
     "title": "Interfacce che si capiscono al primo sguardo.",
-    "photoPlaceholder": "foto",
     "sub": "Sono Angelo, front-end developer junior. React e TypeScript di mestiere, Spring Boot quando serve. Cerco il mio primo ruolo, soprattutto da remoto (sono ad Alessandria).",
     "quip": "Cresciuto tra manga, anime e mondi fantasy: mi piace vedere subito quello che costruisco.",
     "seeProjects": "Guarda i progetti"
@@ -42,7 +41,6 @@
   },
   "projects": {
     "title": "Progetti",
-    "intro": "Quattro in evidenza, altri tre più sotto.",
     "more": "Altri progetti",
     "group": "Progetto di gruppo",
     "stack": "Tecnologie"
@@ -54,8 +52,7 @@
     "tools": "Strumenti"
   },
   "journey": {
-    "title": "Percorso",
-    "todo": "Da completare"
+    "title": "Percorso"
   },
   "contact": {
     "title": "Parliamone.",
@@ -67,7 +64,7 @@
   },
   "notFound": {
     "title": "404",
-    "body": "Questa pagina si è persa nel buio. Succede anche alle lanterne, ogni tanto.",
+    "body": "Qui la finestra è senza vetri: la pagina che cerchi non c’è.",
     "home": "Torna alla home"
   },
   "panel": {
