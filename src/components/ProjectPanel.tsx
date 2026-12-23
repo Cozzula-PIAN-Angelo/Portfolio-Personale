@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, type KeyboardEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate, useParams } from 'react-router'
+import { withBase } from '../config/site'
 import { getProject } from '../content/projects'
 import { homePath, useLocale } from '../i18n/routes'
 import { useIsWide, useReducedMotion } from '../lib/media'
@@ -146,7 +147,7 @@ export function ProjectPanel() {
               {project.screenshots.map((shot) => (
                 <img
                   key={shot.src}
-                  src={shot.src}
+                  src={withBase(shot.src)}
                   alt={shot.alt[locale]}
                   width={shot.width}
                   height={shot.height}

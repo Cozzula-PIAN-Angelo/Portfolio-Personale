@@ -1,5 +1,6 @@
 import { AnimatePresence, motion, useMotionValue, type MotionValue } from 'motion/react'
 import { useEffect } from 'react'
+import { withBase } from '../config/site'
 import type { Project } from '../content/types'
 import { useReducedMotion } from '../lib/media'
 
@@ -39,7 +40,7 @@ export function HoverPreview({ project, x, y }: { project: Project | null; x: Mo
           exit={reducedMotion ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, scale: 0.96 }}
           transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
         >
-          <img src={shot.src} alt="" width={shot.width} height={shot.height} className="block w-full" />
+          <img src={withBase(shot.src)} alt="" width={shot.width} height={shot.height} className="block w-full" />
         </motion.div>
       )}
     </AnimatePresence>

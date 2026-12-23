@@ -14,7 +14,7 @@
         var theme = stored === 'day' || stored === 'night' ? stored : dark ? 'night' : 'day'
         document.documentElement.dataset.theme = theme
         document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'night' ? '#10152B' : '#F3E4CF')
-        if (location.pathname === '/en' || location.pathname.indexOf('/en/') === 0) document.documentElement.lang = 'en'
+        if (location.pathname === '%BASE_URL%en' || location.pathname.indexOf('%BASE_URL%en/') === 0) document.documentElement.lang = 'en'
       })()
     </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

@@ -1,8 +1,10 @@
 # Angelo Cozzula — Portfolio
 
+### [Apri il sito →](https://cozzula-pian-angelo.github.io/Portfolio-Personale/)
+
 Il mio portfolio da front-end developer: italiano e inglese, tema giorno e notte, una lanterna come interruttore.
 
-**Stack:** React 19 · TypeScript · Vite · Tailwind CSS 4 · Motion · react-i18next · react-router · Vitest + Testing Library · Playwright (solo per gli screenshot) · Vercel
+**Stack:** React 19 · TypeScript · Vite · Tailwind CSS 4 · Motion · react-i18next · react-router · Vitest + Testing Library · Playwright (solo per gli screenshot) · GitHub Pages
 
 ## Avvio
 

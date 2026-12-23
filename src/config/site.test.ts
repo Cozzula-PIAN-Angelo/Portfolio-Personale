@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Materials } from '../content/types'
-import { isIndexable, resolveCvHref } from './site'
+import { isIndexable, resolveCvHref, stripBase, withBase } from './site'
 
 const complete: Materials = {
   cv: { it: '/cv/cv-it.pdf' },
@@ -36,5 +36,20 @@ describe('isIndexable', () => {
     ['linkedin', { linkedin: null }],
   ])('is false when %s is missing', (_name, patch) => {
     expect(isIndexable({ ...complete, ...patch })).toBe(false)
+  })
+})
+
+describe('base path', () => {
+  it('prefixes public files only when the site lives in a subfolder', () => {
+    expect(withBase('/img/a.webp', '/')).toBe('/img/a.webp')
+    expect(withBase('/img/a.webp', '/Portfolio-Personale/')).toBe('/Portfolio-Personale/img/a.webp')
+  })
+
+  it('removes the subfolder from the address', () => {
+    expect(stripBase('/en', '/')).toBe('/en')
+    expect(stripBase('/Portfolio-Personale/en', '/Portfolio-Personale/')).toBe('/en')
+    expect(stripBase('/Portfolio-Personale/', '/Portfolio-Personale/')).toBe('/')
+    expect(stripBase('/Portfolio-Personale', '/Portfolio-Personale/')).toBe('/')
+    expect(stripBase('/Portfolio-Personale-2', '/Portfolio-Personale/')).toBe('/Portfolio-Personale-2')
   })
 })

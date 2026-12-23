@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
-import { resolveCvHref } from '../config/site'
+import { resolveCvHref, withBase } from '../config/site'
 import { materials } from '../content/materials'
 import { useLocale } from '../i18n/routes'
 import { ContactLinks } from './ContactLinks'
@@ -14,7 +14,7 @@ function Portrait() {
     <div className="portrait relative order-first aspect-[720/889] w-40 justify-self-start sm:w-48 md:order-none md:w-full md:max-w-[24rem] md:justify-self-end">
       <div aria-hidden="true" className="portrait-glow absolute -inset-x-[12%] bottom-[8%] top-[2%] rounded-full" />
       {materials.photo ? (
-        <img src={materials.photo} alt="Angelo Cozzula" width={720} height={889} fetchPriority="high" className="portrait-photo relative size-full object-contain" />
+        <img src={withBase(materials.photo)} alt="Angelo Cozzula" width={720} height={889} fetchPriority="high" className="portrait-photo relative size-full object-contain" />
       ) : (
         <span aria-hidden="true" className="hero-photo-placeholder relative mx-auto mt-[12%] grid aspect-square w-3/4 place-items-center rounded-full text-[0.9375rem] font-semibold tracking-[0.04em]">
           {t('hero.photoPlaceholder')}
