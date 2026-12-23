@@ -1,0 +1,83 @@
+{
+  "language": {
+    "label": "Lingua",
+    "it": "Italiano",
+    "en": "English"
+  },
+  "theme": {
+    "night": "Tema notte",
+    "toNight": "Accendi la sera",
+    "toDay": "Torna il giorno"
+  },
+  "nav": {
+    "skip": "Vai al contenuto",
+    "home": "Angelo Cozzula, torna all’inizio",
+    "sections": "Sezioni",
+    "menu": "Menu",
+    "projects": "Progetti",
+    "journey": "Percorso",
+    "contact": "Contatti"
+  },
+  "hero": {
+    "title": "Interfacce che si capiscono al primo sguardo.",
+    "photoPlaceholder": "foto",
+    "sub": "Sono Angelo, front-end developer junior. React e TypeScript di mestiere, Spring Boot quando serve. Cerco il mio primo ruolo, soprattutto da remoto (sono ad Alessandria).",
+    "quip": "Cresciuto tra manga, anime e mondi fantasy: mi piace vedere subito quello che costruisco.",
+    "seeProjects": "Guarda i progetti"
+  },
+  "cv": {
+    "download": "Scarica il CV",
+    "soon": "CV in arrivo"
+  },
+  "links": {
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "email": "Email",
+    "code": "Codice",
+    "demo": "Demo",
+    "details": "Dettagli",
+    "external": "(si apre in una nuova scheda)",
+    "emailSoon": "Email in arrivo",
+    "linkedinSoon": "LinkedIn in arrivo"
+  },
+  "projects": {
+    "title": "Progetti",
+    "intro": "Quattro in evidenza, altri tre più sotto.",
+    "more": "Altri progetti",
+    "group": "Progetto di gruppo",
+    "stack": "Tecnologie"
+  },
+  "skills": {
+    "title": "Competenze",
+    "frontend": "Front-end",
+    "backend": "Back-end",
+    "tools": "Strumenti"
+  },
+  "journey": {
+    "title": "Percorso",
+    "todo": "Da completare"
+  },
+  "contact": {
+    "title": "Parliamone.",
+    "body": "Sto cercando il primo ruolo da front-end developer, soprattutto da remoto. Se hai una posizione aperta, o anche solo una domanda, scrivimi."
+  },
+  "footer": {
+    "quip": "Fatto a mano, con TypeScript e troppo caffè. Nessun bug è stato maltrattato durante lo sviluppo (quasi).",
+    "rights": "Angelo Cozzula"
+  },
+  "notFound": {
+    "title": "404",
+    "body": "Questa pagina si è persa nel buio. Succede anche alle lanterne, ogni tanto.",
+    "home": "Torna alla home"
+  },
+  "panel": {
+    "close": "Chiudi",
+    "highlights": "Punti chiave",
+    "stack": "Tecnologie",
+    "screenshots": "Schermate",
+    "demo": "Apri la demo",
+    "code": "Vedi il codice",
+    "readme": "Leggi il README",
+    "wake": "La demo gira su un server gratuito: il backend può essere in pausa o offline, e in quel caso i dati non compaiono. Il codice racconta comunque tutto."
+  }
+}

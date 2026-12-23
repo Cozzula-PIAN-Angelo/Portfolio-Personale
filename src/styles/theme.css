@@ -1,0 +1,188 @@
+@import 'tailwindcss';
+
+@custom-variant night (&:where([data-theme='night'], [data-theme='night'] *));
+
+:root,
+[data-theme='day'] {
+  --c-bg: #F3E4CF;
+  --c-ink: #1E2240;
+  --c-ink-muted: #3B3F5C;
+  --c-accent: #C8441C;
+  --c-on-accent: #FFFFFF;
+  --c-warm: #5A3A2C;
+  --c-quip: #6A4A3A;
+  --c-link: #A6370F;
+  --c-rule-rgb: 30 34 64;
+  --c-rule-alpha: 0.22;
+  --c-light-a: rgb(255 214 150 / 0.75);
+  --c-light-b: rgb(200 68 28 / 0.1);
+  color-scheme: light;
+}
+
+[data-theme='night'] {
+  --c-bg: #10152B;
+  --c-ink: #F2E6D3;
+  --c-ink-muted: #CFC6D6;
+  --c-accent: #F0A640;
+  --c-on-accent: #1A1206;
+  --c-warm: #E9B678;
+  --c-quip: #E9B678;
+  --c-link: #F0A640;
+  --c-rule-rgb: 242 230 211;
+  --c-rule-alpha: 0.16;
+  --c-light-a: rgb(240 166 64 / 0.28);
+  --c-light-b: rgb(240 166 64 / 0.07);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-ink: var(--c-ink);
+  --color-ink-muted: var(--c-ink-muted);
+  --color-accent: var(--c-accent);
+  --color-on-accent: var(--c-on-accent);
+  --color-warm: var(--c-warm);
+  --color-quip: var(--c-quip);
+  --color-link: var(--c-link);
+  --color-rule: rgb(var(--c-rule-rgb) / var(--c-rule-alpha));
+  --font-display: 'Young Serif', ui-serif, Georgia, serif;
+  --font-sans: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--c-bg);
+    color: var(--c-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scrollbar-color: rgb(var(--c-rule-rgb) / 0.45) var(--c-bg);
+    caret-color: var(--c-accent);
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--c-bg);
+    background-image:
+      radial-gradient(1100px 640px at 88% -6rem, var(--c-light-a), transparent 62%),
+      radial-gradient(900px 520px at -10% 100%, var(--c-light-b), transparent 70%);
+    background-repeat: no-repeat;
+  }
+
+  ::selection {
+    background-color: var(--c-accent);
+    color: var(--c-on-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  a {
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+[data-theme='night'] .lantern-toggle {
+  box-shadow: 0 4px 22px -2px rgb(240 166 64 / 0.55);
+}
+
+.portrait-glow {
+  background: radial-gradient(closest-side, rgb(240 166 64 / 0.55), rgb(240 166 64 / 0));
+}
+
+[data-theme='night'] .portrait-glow {
+  background: radial-gradient(closest-side, rgb(240 166 64 / 0.38), rgb(240 166 64 / 0));
+}
+
+.portrait-photo {
+  -webkit-mask-image: radial-gradient(ellipse 55% 62% at 50% 42%, #000 72%, transparent 100%);
+  mask-image: radial-gradient(ellipse 55% 62% at 50% 42%, #000 72%, transparent 100%);
+}
+
+.hero-photo-placeholder {
+  background: linear-gradient(160deg, #f2cfa6, #e59a6a);
+  color: #2a1406;
+}
+
+[data-theme='night'] .hero-photo-placeholder {
+  background: radial-gradient(circle at 50% 35%, #f7c77a, #d9813a 75%);
+  color: #2a1406;
+}
+
+.panel-backdrop {
+  background-color: rgb(16 21 43 / 0.42);
+}
+
+[data-theme='night'] .panel-backdrop {
+  background-color: rgb(5 8 20 / 0.6);
+}
+
+.panel {
+  box-shadow: -12px 0 48px -12px rgb(16 21 43 / 0.35);
+}
+
+[data-theme='night'] .panel {
+  background-color: #171d3a;
+  box-shadow: -12px 0 48px -12px rgb(0 0 0 / 0.5);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ignite {
+    animation: ignite 1100ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation-delay: calc(120ms + var(--i, 0) * 70ms);
+  }
+
+  .portrait {
+    animation: lantern-on 1200ms cubic-bezier(0.16, 1, 0.3, 1) 380ms backwards;
+  }
+}
+
+@keyframes ignite {
+  from {
+    color: var(--c-accent);
+  }
+}
+
+@keyframes lantern-on {
+  from {
+    filter: brightness(0.7) saturate(0.6);
+    transform: translateY(12px);
+  }
+}
+
+.hero-canvas {
+  mask-image: linear-gradient(to bottom, transparent, #000 6%, #000 82%, transparent);
+}
+
+.hover-preview {
+  box-shadow: 0 18px 40px -16px rgb(16 21 43 / 0.45);
+}
+
+.pointer-glow {
+  background: radial-gradient(420px circle at var(--gx, -999px) var(--gy, -999px), rgb(240 166 64 / 0.08), transparent 70%);
+  opacity: var(--go, 0);
+  transition: opacity 600ms ease-out;
+}

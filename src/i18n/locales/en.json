@@ -1,0 +1,83 @@
+{
+  "language": {
+    "label": "Language",
+    "it": "Italiano",
+    "en": "English"
+  },
+  "theme": {
+    "night": "Night theme",
+    "toNight": "Light up the evening",
+    "toDay": "Bring back the day"
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "home": "Angelo Cozzula, back to the top",
+    "sections": "Sections",
+    "menu": "Menu",
+    "projects": "Projects",
+    "journey": "Journey",
+    "contact": "Contact"
+  },
+  "hero": {
+    "title": "Interfaces that make sense at first glance.",
+    "photoPlaceholder": "photo",
+    "sub": "I’m Angelo, a junior front-end developer. React and TypeScript by trade, Spring Boot when needed. Looking for my first role, ideally remote (I’m based in Alessandria, Italy).",
+    "quip": "Raised on manga, anime and fantasy worlds: I like to see what I build, right away.",
+    "seeProjects": "See the projects"
+  },
+  "cv": {
+    "download": "Download CV",
+    "soon": "CV coming soon"
+  },
+  "links": {
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "email": "Email",
+    "code": "Code",
+    "demo": "Demo",
+    "details": "Details",
+    "external": "(opens in a new tab)",
+    "emailSoon": "Email coming soon",
+    "linkedinSoon": "LinkedIn coming soon"
+  },
+  "projects": {
+    "title": "Projects",
+    "intro": "Four featured, three more below.",
+    "more": "More projects",
+    "group": "Group project",
+    "stack": "Stack"
+  },
+  "skills": {
+    "title": "Skills",
+    "frontend": "Front-end",
+    "backend": "Back-end",
+    "tools": "Tools"
+  },
+  "journey": {
+    "title": "Journey",
+    "todo": "To be completed"
+  },
+  "contact": {
+    "title": "Let’s talk.",
+    "body": "I’m looking for my first front-end developer role, ideally remote. If you have an opening, or just a question, write to me."
+  },
+  "footer": {
+    "quip": "Handmade, with TypeScript and too much coffee. No bugs were harmed during development (almost).",
+    "rights": "Angelo Cozzula"
+  },
+  "notFound": {
+    "title": "404",
+    "body": "This page got lost in the dark. It happens to lanterns too, now and then.",
+    "home": "Back to the home page"
+  },
+  "panel": {
+    "close": "Close",
+    "highlights": "Highlights",
+    "stack": "Stack",
+    "screenshots": "Screenshots",
+    "demo": "Open the demo",
+    "code": "See the code",
+    "readme": "Read the README",
+    "wake": "The demo runs on a free server: the backend may be asleep or offline, and then no data shows up. The code tells the whole story anyway."
+  }
+}
