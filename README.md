@@ -2,7 +2,7 @@
 
 ### [Apri il sito →](https://cozzula-pian-angelo.github.io/Portfolio-Personale/)
 
-Il mio portfolio da front-end developer: una vetrata, la luce che getta nella stanza e una finestra diversa per ogni progetto. In italiano e inglese, di giorno e di notte.
+Il mio portfolio da full stack developer: una vetrata, la luce che getta nella stanza e una finestra diversa per ogni progetto. In italiano e inglese, di giorno e di notte.
 
 **Stack:** React 19 · TypeScript · Vite · Tailwind CSS 4 · WebGL2 · Motion · react-i18next · react-router · Vitest + Testing Library · Playwright (solo per gli screenshot) · GitHub Pages
 

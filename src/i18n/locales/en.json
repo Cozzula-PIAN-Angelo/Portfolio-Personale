@@ -20,7 +20,7 @@
   },
   "hero": {
     "title": "Interfaces that make sense at first glance.",
-    "sub": "I’m Angelo, a junior front-end developer. React and TypeScript by trade, Spring Boot when needed. Looking for my first role, ideally remote (I’m based in Alessandria, Italy).",
+    "sub": "I’m Angelo, a junior full stack developer. I build complete web apps with React, TypeScript and Spring Boot. Looking for my first role, ideally remote (I’m based in Alessandria, Italy).",
     "quip": "Raised on manga, anime and fantasy worlds: I like to see what I build, right away.",
     "seeProjects": "See the projects"
   },
@@ -49,14 +49,15 @@
     "title": "Skills",
     "frontend": "Front-end",
     "backend": "Back-end",
-    "tools": "Tools"
+    "tools": "Tools",
+    "ai": "AI"
   },
   "journey": {
     "title": "Journey"
   },
   "contact": {
     "title": "Let’s talk.",
-    "body": "I’m looking for my first front-end developer role, ideally remote. If you have an opening, or just a question, write to me."
+    "body": "I’m looking for my first full stack developer role, ideally remote. If you have an opening, or just a question, write to me."
   },
   "footer": {
     "quip": "Handmade, with TypeScript and too much coffee. No bugs were harmed during development (almost).",

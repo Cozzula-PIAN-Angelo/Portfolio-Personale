@@ -442,6 +442,15 @@
   }
 
   @media (min-width: 1001px) {
+    .stage-journey {
+      gap: 2.2rem;
+    }
+
+    .stage-journey dl {
+      row-gap: 0.7rem;
+      margin-top: 1.1rem;
+    }
+
     .portrait {
       top: calc((6rem + 100vh - var(--wheel-h) - 2.6rem) / 2 - 0.27 * min(65vh, 44vw));
       bottom: auto;
@@ -449,6 +458,21 @@
   }
 
   @media (min-width: 1001px) and (max-height: 760px) {
+    .stage-journey {
+      gap: 1.5rem;
+    }
+
+    .stage-journey h2 {
+      font-size: 2.2rem;
+    }
+
+    .stage-journey dl {
+      row-gap: 0.45rem;
+      margin-top: 0.8rem;
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+
     .portrait {
       top: calc((4.8rem + 100vh - var(--wheel-h) - 1.6rem) / 2 - 0.27 * min(65vh, 44vw));
     }

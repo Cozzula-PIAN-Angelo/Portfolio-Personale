@@ -13,12 +13,12 @@ export const journey: JourneyEntry[] = [
   },
   {
     id: 'before',
-    period: { it: 'Prima di Epicode', en: 'Before Epicode' },
-    title: { it: 'Esperienze precedenti', en: 'Previous experience' },
+    period: { it: '2019 – 2025', en: '2019 – 2025' },
+    title: { it: 'Officina, supermercato, hotel a 5 stelle', en: 'Workshop, supermarket, 5-star hotel' },
     body: {
-      it: '[Testo da fornire: lavori o studi prima di Epicode.]',
-      en: '[Text to be provided: work or studies before Epicode.]',
+      it: 'Ho tagliato tubi e pulito saldature, poi sono stato cassiere e magazziniere, infine cameriere. Ne ho ricavato precisione, lavoro di squadra e calma quando c’è pressione.',
+      en: 'I cut pipes and cleaned welds, then worked as a cashier and stock clerk, and finally as a waiter. It taught me precision, teamwork and how to stay calm under pressure.',
     },
-    placeholder: true,
+    placeholder: false,
   },
 ]

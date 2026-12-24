@@ -13,4 +13,8 @@ export const skills: SkillGroup[] = [
     id: 'tools',
     items: ['Git/GitHub', 'Docker', 'Vitest', 'Playwright', 'Postman', 'Firebase', 'Render'],
   },
+  {
+    id: 'ai',
+    items: ['Claude', 'Claude Code', 'Gemini API'],
+  },
 ]

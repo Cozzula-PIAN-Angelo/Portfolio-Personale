@@ -56,8 +56,8 @@ describe('projects', () => {
 })
 
 describe('skills', () => {
-  it('has the three groups from the spec', () => {
-    expect(skills.map((g) => g.id)).toEqual(['frontend', 'backend', 'tools'])
+  it('has the four groups, AI last', () => {
+    expect(skills.map((g) => g.id)).toEqual(['frontend', 'backend', 'tools', 'ai'])
     expect(skills[0].items).toEqual([
       'HTML', 'CSS/SCSS', 'JavaScript', 'TypeScript', 'React', 'Redux Toolkit', 'Next.js', 'Tailwind CSS', 'Vite', 'PWA',
     ])
@@ -65,12 +65,13 @@ describe('skills', () => {
       'Java', 'Spring Boot', 'Spring Security + JWT', 'JPA', 'PostgreSQL', 'REST', 'WebSocket/STOMP',
     ])
     expect(skills[2].items).toEqual(['Git/GitHub', 'Docker', 'Vitest', 'Playwright', 'Postman', 'Firebase', 'Render'])
+    expect(skills[3].items).toEqual(['Claude', 'Claude Code', 'Gemini API'])
   })
 })
 
 describe('journey', () => {
-  it('has Epicode and a clearly marked placeholder for the pre-Epicode experience', () => {
-    expect(journey.some((e) => e.id === 'epicode' && !e.placeholder)).toBe(true)
-    expect(journey.some((e) => e.placeholder)).toBe(true)
+  it('has Epicode and the pre-Epicode experience, with no placeholders left', () => {
+    expect(journey.map((e) => e.id)).toEqual(['epicode', 'before'])
+    expect(journey.some((e) => e.placeholder)).toBe(false)
   })
 })

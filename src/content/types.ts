@@ -26,7 +26,7 @@ export interface Project {
 }
 
 export interface SkillGroup {
-  id: 'frontend' | 'backend' | 'tools'
+  id: 'frontend' | 'backend' | 'tools' | 'ai'
   items: string[]
 }
 

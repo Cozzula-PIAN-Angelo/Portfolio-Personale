@@ -20,7 +20,7 @@
   },
   "hero": {
     "title": "Interfacce che si capiscono al primo sguardo.",
-    "sub": "Sono Angelo, front-end developer junior. React e TypeScript di mestiere, Spring Boot quando serve. Cerco il mio primo ruolo, soprattutto da remoto (sono ad Alessandria).",
+    "sub": "Sono Angelo, full stack developer junior. Costruisco web app complete con React, TypeScript e Spring Boot. Cerco il mio primo ruolo, soprattutto da remoto (sono ad Alessandria).",
     "quip": "Cresciuto tra manga, anime e mondi fantasy: mi piace vedere subito quello che costruisco.",
     "seeProjects": "Guarda i progetti"
   },
@@ -49,14 +49,15 @@
     "title": "Competenze",
     "frontend": "Front-end",
     "backend": "Back-end",
-    "tools": "Strumenti"
+    "tools": "Strumenti",
+    "ai": "AI"
   },
   "journey": {
     "title": "Percorso"
   },
   "contact": {
     "title": "Parliamone.",
-    "body": "Sto cercando il primo ruolo da front-end developer, soprattutto da remoto. Se hai una posizione aperta, o anche solo una domanda, scrivimi."
+    "body": "Sto cercando il primo ruolo da full stack developer, soprattutto da remoto. Se hai una posizione aperta, o anche solo una domanda, scrivimi."
   },
   "footer": {
     "quip": "Fatto a mano, con TypeScript e troppo caffè. Nessun bug è stato maltrattato durante lo sviluppo (quasi).",

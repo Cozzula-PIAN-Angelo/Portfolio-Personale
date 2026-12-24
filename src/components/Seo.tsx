@@ -17,13 +17,13 @@ export interface HeadTags {
 }
 
 const SITE_TITLE: Record<Locale, string> = {
-  it: 'Angelo Cozzula — Front-end developer · React e TypeScript',
-  en: 'Angelo Cozzula — Front-end developer · React & TypeScript',
+  it: 'Angelo Cozzula — Full stack developer · React, TypeScript e Spring Boot',
+  en: 'Angelo Cozzula — Full stack developer · React, TypeScript & Spring Boot',
 }
 
 const SITE_DESCRIPTION: Record<Locale, string> = {
-  it: 'Portfolio di Angelo Cozzula, front-end developer (React, TypeScript) con basi full-stack in Java, Spring Boot e PostgreSQL.',
-  en: 'Portfolio of Angelo Cozzula, a front-end developer (React, TypeScript) with full-stack foundations in Java, Spring Boot and PostgreSQL.',
+  it: 'Portfolio di Angelo Cozzula, full stack developer junior: web app complete con React, TypeScript, Java, Spring Boot e PostgreSQL.',
+  en: 'Portfolio of Angelo Cozzula, a junior full stack developer: complete web apps with React, TypeScript, Java, Spring Boot and PostgreSQL.',
 }
 
 function isKnownPage(pathname: string): boolean {

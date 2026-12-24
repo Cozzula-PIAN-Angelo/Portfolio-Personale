@@ -38,8 +38,8 @@ export const projects: Project[] = [
     featured: true,
     group: true,
     summary: {
-      it: 'Piattaforma per trovare e partecipare a eventi dal vivo. Progetto finale Epicode.',
-      en: 'A platform for finding and joining live events. Epicode final project.',
+      it: 'Piattaforma per eventi notturni, realizzata in quattro in una settimana. Ho lavorato sul backend e gestito il repository del team.',
+      en: 'A nightlife events platform, built by a team of four in one week. I worked on the backend and managed the team’s repository.',
     },
     points: {
       it: [
@@ -53,7 +53,7 @@ export const projects: Project[] = [
         'React 19 + Redux Toolkit frontend and Spring Boot backend, set up for deployment on Render.',
       ],
     },
-    stack: ['React 19', 'TypeScript', 'Redux Toolkit', 'Tailwind', 'Spring Boot', 'PostgreSQL', 'WebSocket'],
+    stack: ['Spring Boot', 'PostgreSQL', 'WebSocket', 'React 19', 'TypeScript', 'Redux Toolkit', 'Tailwind'],
     ...repo('NoseY'),
     screenshots: [],
   },
@@ -63,8 +63,8 @@ export const projects: Project[] = [
     featured: true,
     group: false,
     summary: {
-      it: 'Il binder delle tue carte Pokémon: sfogli, salvi i preferiti e, da admin, importi i set.',
-      en: 'A binder for your Pokémon cards: browse, save favourites and, as an admin, import sets.',
+      it: 'Il binder digitale per le tue carte Pokémon: segni quelle che hai e vedi subito quelle che ti mancano.',
+      en: 'A digital binder for your Pokémon cards: mark the ones you have and see at once which ones you’re missing.',
     },
     points: {
       it: [
